@@ -33,6 +33,8 @@ dependencies = [
 ]
 [project.optional-dependencies]
 mjx = [
+    # mujoco-mjx only requires mujoco-core>=4.0.1, but 4.0.1 breaks on newer MjModel fields.
+    "mujoco==4.0.1",
     "mujoco-mjx==4.0.1",
 ]
 dev = [

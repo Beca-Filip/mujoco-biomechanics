@@ -10,6 +10,11 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python-version: ["3.11", "3.12", "3.13"]
+        include:
+          # Only this entry installs MJX, so tests/test_mjx.py runs instead of skipping.
+          - os: ubuntu-latest
+            python-version: "3.13"
+            extras: dev,mjx
     runs-on: ${{ matrix.os }}
 
     steps:
@@ -18,5 +23,5 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install --upgrade pip
-      - run: python -m pip install -e ".[dev]"
+      - run: python -m pip install -e ".[${{ matrix.extras || 'dev' }}]"
       - run: python -m pytest
