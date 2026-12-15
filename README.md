@@ -134,8 +134,8 @@ python scripts/generate_readme_sites.py
 
 ## Requirements
 
-- Python 3.10 or newer
-- MuJoCo 3.3.4 or newer
+- Python 3.11 or newer
+- MuJoCo 4.0.1 or newer (`pip install "mujoco-biomechanics[mjx]"` adds MJX 4.0.1)
 
 ## Installation
 
