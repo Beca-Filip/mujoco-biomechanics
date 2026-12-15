@@ -7,7 +7,6 @@ import pytest
 from mujoco_biomechanics.generate_human_model import generate_human_model
 
 
-@pytest.mark.xfail(strict=True, reason="right_hip_y is not mirrored (issue 10)")
 @pytest.mark.parametrize("sex", ["male", "female"])
 def test_bilateral_x_y_joint_ranges_are_mirrored(tmp_path: Path, sex: str) -> None:
     model = mujoco.MjModel.from_xml_path(
